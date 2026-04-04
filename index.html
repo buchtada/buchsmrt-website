@@ -3,45 +3,327 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BUCHSMRT LLC</title>
+    <title>BUCHSMRT | Research & Development</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-tertiary: #1a1a1a;
+            --text-primary: #fafafa;
+            --text-secondary: #888888;
+            --text-muted: #555555;
+            --accent: #3b82f6;
+            --accent-hover: #60a5fa;
+            --border: #222222;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #0a0a0a;
-            color: #fafafa;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            line-height: 1.6;
         }
+
         .container {
-            text-align: center;
-            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
         }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
         h1 {
             font-size: 3rem;
             font-weight: 700;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            color: var(--text-secondary);
             letter-spacing: 0.1em;
-            margin-bottom: 1rem;
         }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+            background: var(--bg-tertiary);
+        }
+
+        .tab-btn.active {
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Styling */
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
         p {
-            font-size: 1.2rem;
-            color: #888;
-            margin-bottom: 2rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
         }
+
+        /* Expertise Grid */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .expertise-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .expertise-card:hover {
+            border-color: var(--text-muted);
+        }
+
+        .expertise-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .expertise-card p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+            color: var(--text-secondary);
+        }
+
+        /* Links */
         a {
-            color: #3b82f6;
+            color: var(--accent);
             text-decoration: none;
+            transition: color 0.2s ease;
         }
-        a:hover { text-decoration: underline; }
+
+        a:hover {
+            color: var(--accent-hover);
+        }
+
+        /* Contact Section */
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .contact-link:hover {
+            color: var(--text-primary);
+        }
+
+        .contact-link svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .tabs { flex-wrap: wrap; }
+            .tab-btn { padding: 0.5rem 1rem; font-size: 0.85rem; }
+            .container { padding: 2rem 1rem; }
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>BUCHSMRT</h1>
-        <p>Research & Development</p>
-        <a href="mailto:david@buchsmrt.com">david@buchsmrt.com</a>
+        <header>
+            <h1>BUCHSMRT</h1>
+            <p class="tagline">Mathematical Modeling &bull; Physics &bull; Machine Learning</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="about">About</button>
+            <button class="tab-btn" data-tab="background">Background</button>
+            <button class="tab-btn" data-tab="projects">Projects</button>
+            <button class="tab-btn" data-tab="contact">Contact</button>
+        </nav>
+
+        <!-- About Tab -->
+        <section id="about" class="tab-content active">
+            <h2>Solving Complex Problems</h2>
+            <p>
+                BUCHSMRT specializes in research and development at the intersection of
+                mathematical modeling, physics, and artificial intelligence. We tackle
+                challenging problems that require rigorous analytical approaches combined
+                with modern computational methods.
+            </p>
+            <p>
+                Our work spans inverse problems, optimization, time series forecasting,
+                and physics-informed machine learning&mdash;transforming complex systems
+                into actionable insights and solutions.
+            </p>
+        </section>
+
+        <!-- Background Tab -->
+        <section id="background" class="tab-content">
+            <h2>Expertise</h2>
+            <p>
+                A foundation in applied mathematics and physics, with deep experience in
+                algorithm development and computational problem-solving.
+            </p>
+
+            <div class="expertise-grid">
+                <div class="expertise-card">
+                    <h3>Mathematical Modeling</h3>
+                    <p>Differential equations, optimization, inverse problems, and adjoint methods for complex systems.</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>Physics-Based Simulation</h3>
+                    <p>Computational physics, numerical methods, and physics-informed approaches to modeling.</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>Machine Learning & AI</h3>
+                    <p>Time series forecasting, pattern recognition, and hybrid physics-ML algorithms.</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>Algorithm Development</h3>
+                    <p>Custom solutions for domain-specific problems requiring novel computational approaches.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Tab -->
+        <section id="projects" class="tab-content">
+            <h2>Work</h2>
+            <p>
+                Select research and development projects are available on GitHub.
+                Additional work includes proprietary research and client engagements.
+            </p>
+
+            <div class="expertise-grid">
+                <div class="expertise-card">
+                    <h3>GitHub</h3>
+                    <p>Open source projects and research code.</p>
+                    <p style="margin-top: 1rem;">
+                        <a href="https://github.com/buchtada" target="_blank">github.com/buchtada</a>
+                    </p>
+                </div>
+                <div class="expertise-card">
+                    <h3>Resume</h3>
+                    <p>Full background and experience.</p>
+                    <p style="margin-top: 1rem; color: var(--text-muted);">
+                        Coming soon
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Tab -->
+        <section id="contact" class="tab-content">
+            <h2>Get in Touch</h2>
+            <p>
+                Interested in collaboration or have a challenging problem to solve?
+                Reach out to discuss how we can work together.
+            </p>
+
+            <div class="contact-links">
+                <a href="mailto:david@buchsmrt.com" class="contact-link">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    david@buchsmrt.com
+                </a>
+                <a href="https://github.com/buchtada" target="_blank" class="contact-link">
+                    <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    github.com/buchtada
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 BUCHSMRT LLC</p>
+        </footer>
     </div>
+
+    <script>
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+                // Add active class to clicked
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
 </body>
 </html>
